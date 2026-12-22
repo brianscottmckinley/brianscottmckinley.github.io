@@ -17,9 +17,11 @@ specs:
 - - Controller
   - ESP32
 - - Sensors
-  - Flow sensor, temperature probe
+  - Inline flow sensor, DS18B20 temperature probe
 - - Network
   - Own Wi-Fi access point
+- - Power
+  - 5 V DC wall adapter
 - - Firmware
   - Embedded C
 short: Chiller Monitor
@@ -32,9 +34,35 @@ there was no way to warn someone outside the cleanroom that something was wrong.
 
 ## What I Built
 
-An ESP32 reads a flow sensor and a temperature probe, and I worked out the
-plumbing to mount them. The ESP32 runs its own Wi-Fi access point, so you can
-connect to it directly without depending on the building network.
+An ESP32 watches the two things that describe the health of a cooling loop. Flow
+rate shows that the pump is working and the lines are clear, and temperature
+shows how much heat is being removed.
+
+![Coolant loop between the chiller and the machine, with a temperature sensor and a flow sensor wired to a microcontroller](../../assets/images/chiller-loop.jpg)
+
+The ESP32 runs its own Wi-Fi access point, so you can connect to it directly
+without depending on the building network. Labs are electrically noisy, so it is
+powered from a proper 5 V adapter instead of a computer's USB port.
+
+## The Plumbing
+
+Measuring the outside of a pipe lets the pipe and the room air bias the reading,
+so the DS18B20 temperature probe sits in the water stream inside a threaded
+thermowell, where it can be removed at any time. A turbine sensor measures flow.
+Both mount on 1/2 inch NPT fittings with hydraulic quick connects, arranged so
+the hoses can be joined straight back together without the sensors.
+
+![Inlet modification: the flow sensor between two quick connects](../../assets/images/chiller-inlet.jpg)
+
+![Outlet modification: the temperature probe on a tee between two quick connects](../../assets/images/chiller-outlet.jpg)
+
+## The Wiring
+
+The flow sensor runs from 5 V and sends pulses. A voltage divider brings them
+down to a level the ESP32 can take, and a series resistor limits the current
+into the pin.
+
+![Wiring from the flow sensor through a voltage divider and current limiting resistor to the ESP32](../../assets/images/chiller-wiring.jpg)
 
 ## Testing It
 
