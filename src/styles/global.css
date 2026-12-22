@@ -388,3 +388,6 @@ svg.doodle { height: auto; }
 /* sheets that are not filled by the script are whole sheets of paper too */
 .stack .sheet:not([data-flow]) { aspect-ratio: 8.5 / 11; min-height: auto; }
 .stack .sheet:has(.hero), .stack .sheet:has(.gallery.rest) { aspect-ratio: 8.5 / 11; min-height: auto; }
+/* Safari works a sheet's width out from its height when the content is taller than the paper shape,
+   which made pages twice as wide as an iPhone. Pin the width so only the height can grow. */
+.stack .sheet { width: 100%; min-width: 0; }
