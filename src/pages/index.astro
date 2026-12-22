@@ -1,0 +1,78 @@
+---
+import Folder from '../layouts/Folder.astro';
+import Frame from '../components/Frame.astro';
+import Photos from '../components/Photos.astro';
+import Sheet from '../components/Sheet.astro';
+import meter from '../assets/images/ultrasonic-distance-meter.jpg';
+import evaporator from '../assets/images/evaporator.jpg';
+import plc from '../assets/images/plc.jpg';
+import sensor from '../assets/images/sensor-indicator.jpg';
+import retro from '../assets/images/pc-retro.jpg';
+import robot from '../assets/images/robot.jpg';
+import wafer from '../assets/images/wafer-dicing.jpg';
+import bench from '../assets/images/home-bench.jpg';
+import guitar from '../assets/images/guitar-famous.jpg';
+import crt from '../assets/images/crt.jpg';
+import teaching from '../assets/images/teaching.jpg';
+import { getCollection } from 'astro:content';
+import { site } from '../site';
+import brian from '../assets/images/brian.jpg';
+const all = (await getCollection('projects', p => !p.data.draft)).sort((a,b)=>b.data.updated.localeCompare(a.data.updated));
+const featured = all.slice(0, 3);
+// The first three sit on page one; the rest go on page two. Add a line here to add a photo.
+const photos = [
+  { src: wafer, alt: 'Handling a diced wafer with gloved hands' },
+  { src: bench, alt: 'Home electronics bench with a power supply and meters' },
+  { src: guitar, alt: 'The well-known Dean Cadillac on my bench for setup' },
+  { src: teaching, alt: 'Teaching a paper circuits activity' },
+  { src: crt, alt: 'Inside a CRT television' },
+  { src: meter, alt: 'My ultrasonic distance meter board' },
+  { src: evaporator, alt: 'Inside the AJA evaporator in the cleanroom' },
+  { src: plc, alt: 'Programmable logic controller training system' },
+  { src: sensor, alt: 'A small improvised sensor indicator running on two AA cells' },
+  { src: retro, alt: 'One of my custom retro computer builds' },
+  { src: robot, alt: 'Robot drive base from high school robotics' },
+  { video: '/rectifier.mp4', caption: 'A full-bridge rectifier built with diodes and run at a low frequency, slow enough to watch the LEDs. Merry Christmas!', poster: '/rectifier.jpg', alt: 'A full bridge rectifier lighting LEDs for Christmas' },
+];
+---
+<Folder title="Home">
+  <header class="hero">
+    <div class="hero-head">
+      <p class="kicker">Electrical Engineering · University of Central Florida</p>
+      <h1>Brian Scott McKinley</h1>
+    </div>
+    <Frame src={brian} alt="Brian McKinley in a grey suit and light blue shirt, smiling outdoors" width={150} zoom="Brian Scott McKinley" />
+    <div class="hero-body">
+      <p class="contact">
+        <span><b>LinkedIn:</b> <a href={site.linkedin}>linkedin.com/in/brianscottmckinley</a></span>
+        <span><b>Email:</b> <a href={`mailto:${site.email}`}>{site.email}</a></span>
+        <span><b>GitHub:</b> <a href={site.github}>github.com/brianscottmckinley</a></span>
+      </p>
+      <p class="lede">I like to understand things well enough to explain them simply. I build and repair electronics, from circuit boards to semiconductor devices, and I&rsquo;m always looking for ways to make something work better.</p>
+      <p class="buttons">
+        <a class="btn" href="/projects/">See my projects</a>
+        <a class="btn alt" href="/resume/">Resume</a>
+      </p>
+    </div>
+  </header>
+
+  <table class="register">
+    <thead><tr><th scope="col">Recent work</th><th scope="col">Date</th></tr></thead>
+    <tbody>
+      {featured.map((p,i) => (
+        <tr>
+          <td><a href={`/projects/${p.id}/`}>{p.data.title}</a><span class="sub">{p.data.rev ? p.data.rev + ' · ' : ''}{p.data.tags.slice(0,3).join(' · ')}</span></td>
+          <td>{p.data.started}</td>
+        </tr>
+      ))}
+        <tr class="more"><td colspan="2"><a href="/projects/">more</a></td></tr>
+    </tbody>
+  </table>
+
+  <Photos class="first" items={photos.slice(0, 3)} />
+
+  <Sheet name="Home" slot="after">
+    <Photos class="rest" items={photos.slice(3)} />
+  </Sheet>
+</Folder>
+

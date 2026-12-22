@@ -1,0 +1,14 @@
+---
+import Folder from '../layouts/Folder.astro';
+import { Image } from 'astro:assets';
+import resume from '../assets/resume/resume-picture.png';
+---
+<Folder title="Resume">
+  <figure class="resume-img">
+    <Image src={resume} alt="One-page resume of Brian S. McKinley. The same content is in the PDF download below." widths={[800, 1200, 1700, 2125]} sizes="(max-width: 760px) 92vw, 760px" width={1200} loading="eager" />
+  </figure>
+  <p class="buttons resume-buttons">
+    <a class="btn" href="/Brian-McKinley-Resume.pdf" download>Download as PDF</a>
+    <a class="btn alt" href="/Brian-McKinley-Resume-Comprehensive.pdf">Multipage comprehensive resume</a>
+  </p>
+</Folder>

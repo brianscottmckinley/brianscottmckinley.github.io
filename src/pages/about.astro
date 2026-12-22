@@ -1,0 +1,73 @@
+---
+import Folder from '../layouts/Folder.astro';
+import Photos from '../components/Photos.astro';
+import eagle from '../assets/images/eaglescout.jpg';
+import band from '../assets/images/band.jpg';
+import me from '../assets/images/headshot-bunny.jpg';
+import Frame from '../components/Frame.astro';
+import Florida from '../components/Florida.astro';
+import BlockHouse from '../components/BlockHouse.astro';
+import tour from '../assets/images/cleanroom-tour.jpg';
+import profilometer from '../assets/images/profilometer.jpg';
+import coast from '../assets/images/peru-coast.jpg';
+import ruins from '../assets/images/peru-ruins.jpg';
+import street from '../assets/images/peru-street.jpg';
+import japan from '../assets/images/japan.jpg';
+import robot from '../assets/images/robot.jpg';
+import gradHs from '../assets/images/graduation-hs.jpg';
+import gradLssc from '../assets/images/graduation-lssc.jpg';
+import newspaper from '../assets/images/scouts-newspaper.jpg';
+import swim from '../assets/images/swim.jpg';
+import collection from '../assets/images/guitar-collection.jpg';
+import famous from '../assets/images/guitar-famous.jpg';
+import stripped from '../assets/images/guitar-stripped.jpg';
+import electronics from '../assets/images/guitar-electronics.jpg';
+import pot from '../assets/images/guitar-pot.jpg';
+import blue from '../assets/images/pc-client-blue.jpg';
+import green from '../assets/images/pc-client-green.jpg';
+import retro from '../assets/images/pc-retro.jpg';
+import pccase from '../assets/images/pc-case.jpg';
+---
+<Folder title="About Me" flow={true} kind="about">
+    <header class="page-head">
+      <div>
+        <h1>About Me</h1>
+        <p class="lede">I&rsquo;m an electrical engineering student at UCF, and I really like to understand things.</p>
+      </div>
+      <Frame src={me} alt="Me, gowned up in the UCF cleanroom" width={150} zoom="Brian Scott McKinley, gowned up in the UCF cleanroom" />
+    </header>
+    <h2>How It Started</h2>
+    <p>The first thing I remember taking apart was a toy keyboard. I had watched my father take apart a piano and explain how it worked, so I wanted to try it myself. I lost a few screws, and that taught me that putting something back together matters even more than improving it.</p>
+    <h2>Growing Up</h2>
+    <p>That curiosity followed me into high school. I played trumpet in the band, picking up a bit of clarinet, guitar and piano along the way. Robotics introduced me to omni wheels and SolidWorks, and showed me that a great idea also has to be cheap enough to make and tough enough to last. When I wasn&rsquo;t doing that, I was swimming on the Lake Minneola team.</p>
+    <Photos items={[{ src: band, alt: "High school marching band", focus: "50% 0" }, { src: collection, alt: "My guitars and computers growing up" }, { src: robot, alt: "Robot drive base from high school robotics" }, { src: swim, alt: "Swim team keepsake, 2021" }]} />
+    <p>Scouting was a big part of those years too. For my Eagle Scout project I led a 12-person team restoring a waterfront park, which saved about $5,000 in labor. My favorite memory is from a camporee. Our tiny troop took second place, partly on purpose, because first place had to run the next one. The event we lost was the cardboard canoe race: my friend Robert and I swam most of it, laughing too hard to breathe.</p>
+    <Photos items={[{ src: eagle, alt: "In my Scout uniform", focus: "50% 0" }, { src: newspaper, alt: "In the newspaper with my troop, on the right", shape: "wide", focus: "100% 30%" }]} />
+    <h2>Finding My Direction</h2>
+    <p>From there I went to Lake-Sumter State College, where I earned an Associate of Arts with Honors, spent two years tutoring algebra through Calculus III, and somehow ended up as the school mascot too. Tutoring stuck with me. I don&rsquo;t believe you can remember something you don&rsquo;t understand, so I like taking a high-level idea and bringing it down to where it sticks.</p>
+    <p>I chose electronics because it seemed like a useful, growing way to add new things to the world, with about the right blend of mystery and magic while staying grounded in reality.</p>
+    <Photos items={[{ src: gradHs, alt: "High school graduation, 2021", shape: "wide", focus: "50% 40%" }, { src: gradLssc, alt: "Lake-Sumter graduation, with the mascot I used to be", focus: "60% 15%" }]} />
+    <h2>Seeing More of the World</h2>
+    <p>I also wanted to see life outside the US. In Peru I spent a month with a close friend&rsquo;s family, visiting Miraflores, Paracas, Pachacamac and Huaca Pucllana, meeting students at Universidad de Lima and living almost entirely in Spanish. It was something to see how a modern city protects its history. In the summer of 2023 I took on another challenge in Tokyo, studying at Yu International Cultural Academy and living with a wonderful host family.</p>
+    <Photos items={[{ src: coast, alt: "On the coast in Lima with a close friend", focus: "0 0" }, { src: ruins, alt: "At an archaeological site in Peru" }, { src: street, alt: "A street in Lima" }, { src: japan, alt: "Tokyo, 2023" }]} />
+    <h2>Where I Am Now</h2>
+    <p>Today I&rsquo;m working toward a B.S. in Electrical Engineering with Honors at UCF, studying everything from semiconductor devices and electromagnetics to embedded systems and control. Much of my week is spent in the cleanroom as an Intel Scholar. I walk students through the day&rsquo;s work, draw out the concepts and help them at the tools. I also help graduate students create and measure thin films, accelerometers and dielectrics, and keep the equipment running.</p>
+    <Photos items={[{ src: tour, alt: "Giving students a cleanroom tour", shape: "wide", focus: "0 50%" }, { src: profilometer, alt: "Looking at my wafer on the Keyence microscope" }]} />
+    <p>The rest of the time you might find me in the ECE design lab, helping students lay out circuit boards: what goes where, front and back traces, and how close is too close for vias. Ask me how a transistor works or how one gets made, and I can happily talk for an hour.</p>
+    <h2>Outside the Lab</h2>
+    <p>The taking apart never really stopped. I fix guitars on the side, including a Stratocaster, a Les Paul and a well-known Dean Cadillac signature guitar, which its namesake player had given to a friend who trusted me to set it up.</p>
+      <Photos items={[{ src: famous, alt: "The Dean Cadillac on my bench" }, { src: stripped, alt: "A guitar body stripped down to the wood" }, { src: electronics, alt: "Guitar electronics before cleaning" }, { src: pot, alt: "Wiring a potentiometer" }]} />
+      <p>Computers got the same treatment. I&rsquo;ve spent years designing and selling custom PCs, mostly for people who love stealth builds. Recycling and repurposing older systems taught me how to blend modern performance with legacy hardware.</p>
+      <Photos items={[{ src: blue, alt: "A finished build for a client" }, { src: green, alt: "Another client build" }, { src: retro, alt: "My own retro build" }, { src: pccase, alt: "Framing a custom computer case" }]} />
+      <div class="with-doodle">
+      <p>I&rsquo;ve helped frame houses on Habitat for Humanity volunteer days, because people need a place to live. I volunteer at K-12 STEM events, and I like reading about how teachers are responding to AI. Good education makes everything else better.</p>
+      <BlockHouse />
+    </div>
+    <div class="with-doodle">
+      <div class="closing">
+        <p>Florida is home, though as you can tell, I love to travel.</p>
+        <p>I was also featured in a magazine while attending community college: <a href="https://lakeandsumterstyle.com/outstanding-student-brian-mckinley/">Outstanding Student, Lake &amp; Sumter Style (2022)</a>.</p>
+      </div>
+      <Florida />
+    </div>
+</Folder>

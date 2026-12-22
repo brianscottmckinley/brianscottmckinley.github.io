@@ -1,0 +1,21 @@
+---
+// A row or grid of photos on white mounts. Click one to see it full screen.
+import { Image, getImage } from 'astro:assets';
+const { items, class: extra = '' } = Astro.props;
+const list = await Promise.all(items.map(async (m) => m.video ? m : ({
+  ...m,
+  wide: m.src.width > m.src.height,
+  full: (await getImage({ src: m.src, width: Math.min(1600, m.src.width), format: 'webp', quality: 88 })).src,
+})));
+---
+<ul class={`gallery ${extra}`}>
+  {list.map((g) => (
+    <li class={g.shape}>
+      {g.video
+        ? <a href={g.video} data-zoom data-video data-caption={g.caption ?? g.alt} aria-label={`View larger: ${g.alt}`}><video src={g.video} poster={g.poster} aria-label={g.alt} autoplay muted loop playsinline></video></a>
+        : <a href={g.full} data-zoom aria-label={`View larger: ${g.alt}`}>
+            <Image src={g.src} alt={g.alt} style={g.focus ? `object-position:${g.focus}` : undefined} widths={[240, 360, 540, 900].filter((w) => w <= g.src.width)} width={Math.min(540, g.src.width)} sizes={g.shape || g.wide ? '600px' : '300px'} quality={88} />
+          </a>}
+    </li>
+  ))}
+</ul>

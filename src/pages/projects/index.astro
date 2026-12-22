@@ -1,0 +1,33 @@
+---
+import Folder from '../../layouts/Folder.astro';
+import Frame from '../../components/Frame.astro';
+import { getCollection } from 'astro:content';
+const all = (await getCollection('projects', p => !p.data.draft)).sort((a,b)=>b.data.updated.localeCompare(a.data.updated));
+---
+<Folder title="Projects" paper="eng" frame={true}>
+  <header class="page-head">
+    <div>
+      <h1>Projects</h1>
+      <p class="lede">Most recently worked on first. Each one links to the full write-up.</p>
+    </div>
+    <figure class="mat gif">
+      <a href="/555-walking.gif" data-zoom data-upscale data-caption="A 555 timer taking a walk" aria-label="View larger: a 555 timer walking">
+        <img src="/555-walking.gif" alt="Animation of a 555 timer chip walking across a breadboard" width="200" height="112" />
+      </a>
+    </figure>
+  </header>
+  <ol class="projects">
+    {all.map((p) => (
+      <li class="project">
+        {p.data.cover && <Frame src={p.data.cover} alt={p.data.coverAlt} width={360} zoom={p.data.coverAlt} />}
+        <div>
+          <p class="date">{p.data.started}{p.data.rev ? ` · ${p.data.rev}` : ''}</p>
+          <h2><a href={`/projects/${p.id}/`}>{p.data.title}</a></h2>
+          <p>{p.data.summary}</p>
+          <p class="tags">{p.data.tags.join(' · ')}</p>
+          <a class="more" href={`/projects/${p.id}/`}>Open project</a>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Folder>

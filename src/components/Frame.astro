@@ -1,0 +1,12 @@
+---
+// A print with a white border, like a photo clipped to a file.
+import { Image, getImage } from 'astro:assets';
+const { src, alt, width = 640, zoom } = Astro.props;
+// Give a frame a `zoom` caption to make it open full screen when clicked.
+const full = zoom ? (await getImage({ src, width: Math.min(1600, src.width), format: 'webp', quality: 90 })).src : '';
+---
+<figure class="mat">
+  {zoom
+    ? <a href={full} data-zoom data-caption={zoom} aria-label={`View larger: ${alt}`}><Image src={src} alt={alt} width={width} widths={[width/2, width, width*2]} sizes={`(max-width:700px) 90vw, ${width}px`} /></a>
+    : <Image src={src} alt={alt} width={width} widths={[width/2, width, width*2]} sizes={`(max-width:700px) 90vw, ${width}px`} />}
+</figure>

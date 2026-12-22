@@ -1,0 +1,35 @@
+---
+import Folder from '../../layouts/Folder.astro';
+import Frame from '../../components/Frame.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const all = await getCollection('projects', p => !p.data.draft);
+  return all.map(p => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+---
+<Folder title={p.data.title} description={p.data.summary} paper="eng" frame={true} docName={p.data.short} flow={true} kind="project-page">
+  <p><a href="/projects/">Back to projects</a></p>
+  <h1>{p.data.title}</h1>
+  <p class="date">{p.data.started}{p.data.rev ? ` · ${p.data.rev}` : ''}</p>
+  <p class="lede">{p.data.summary}</p>
+  <div class={p.data.cover ? 'facts' : 'facts solo'}>
+  {p.data.cover && <Frame src={p.data.cover} alt={p.data.coverAlt} width={720} zoom={p.data.coverAlt} />}
+  <div>
+  {p.data.result && <p class="result"><strong>Result:</strong> {p.data.result}</p>}
+  {p.data.specs.length > 0 && (
+    <table class="specs">
+      <caption>Key parameters</caption>
+      <tbody>
+        {p.data.rev && <tr><th scope="row">Version</th><td>{p.data.rev}</td></tr>}
+        <tr><th scope="row">Status</th><td>{p.data.status ?? 'TBD'}</td></tr>
+        <tr><th scope="row">Started</th><td>{p.data.started}</td></tr>
+        {p.data.specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+      </tbody>
+    </table>
+  )}
+  </div>
+  </div>
+  <Content />
+</Folder>

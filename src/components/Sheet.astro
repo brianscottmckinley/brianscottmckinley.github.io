@@ -1,0 +1,11 @@
+---
+// One letter-size sheet. Every sheet carries the title block.
+const { paper = 'plain', frame = false, name = '', flow = false, kind = '' } = Astro.props;
+---
+<section class={`sheet paper-${paper} ${kind}`} data-flow={flow ? '' : undefined}>
+  {frame && (<div class="zones" aria-hidden="true"><i class="zt">{['A','B','C','D'].map(l => <b>{l}</b>)}</i><i class="zb">{['A','B','C','D'].map(l => <b>{l}</b>)}</i><i class="zl">{[1,2,3,4].map(l => <b>{l}</b>)}</i><i class="zr">{[1,2,3,4].map(l => <b>{l}</b>)}</i></div>)}
+  <div class="titleblock" aria-hidden="true">
+    <span><span class="full">Brian Scott McKinley</span><span class="short">Brian S. McKinley</span></span><span>Electrical Engineering</span><span>{name}</span>
+  </div>
+  <slot />
+</section>

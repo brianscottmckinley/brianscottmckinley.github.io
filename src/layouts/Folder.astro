@@ -1,0 +1,98 @@
+---
+import '@fontsource/special-elite/400.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '@fontsource/ibm-plex-serif/400.css';
+import '@fontsource/ibm-plex-serif/600.css';
+import '../styles/global.css';
+import Sheet from '../components/Sheet.astro';
+import { site, tabs } from '../site';
+const { title, description = `${site.name}: ${site.role}.`, paper = 'plain', frame = false, docName, flow = false, kind = '' } = Astro.props;
+const path = Astro.url.pathname;
+const current = (href: string) => href === '/' ? path === '/' : path.startsWith(href);
+const section = tabs.find(t => current(t.href))?.label ?? title;
+const full = title === 'Home' ? site.name : `${title} | ${site.name}`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <link rel="apple-touch-icon" href="/icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={new URL(path, Astro.site)} />
+  <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="desk">
+    <div class="folder">
+      <nav class="tabs" aria-label="Main">
+        {tabs.map((t, i) => (
+          <a href={t.href} class="tab" style={`--i:${i}`} aria-current={current(t.href) ? 'page' : undefined}>
+            <span class="label">{t.label}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+    <main id="main" class="stack">
+      <Sheet paper={paper} frame={frame} name={docName ?? section} flow={flow} kind={kind}><slot /></Sheet>
+      <slot name="after" />
+    </main>
+  </div>
+  <dialog class="zoom" aria-label="Photo, full screen">
+    <form method="dialog"><button>Close</button></form>
+    <img alt="" />
+    <video muted loop playsinline hidden></video>
+    <p></p>
+  </dialog>
+  <script>
+    import '../scripts/pages.ts';
+    const box = document.querySelector<HTMLDialogElement>('dialog.zoom')!;
+    const big = box.querySelector('img')!;
+    const caption = box.querySelector('p')!;
+    const clip = box.querySelector('video')!;
+    function play(src: string, text: string) {
+      big.hidden = true;
+      clip.hidden = false;
+      clip.src = src;
+      caption.textContent = text;
+      box.showModal();
+      clip.play();
+    }
+    function show(src: string, alt: string) {
+      clip.hidden = true;
+      big.hidden = false;
+      big.src = src;
+      big.alt = alt;
+      caption.textContent = alt;
+      box.showModal();
+    }
+    document.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return; // still allow "open in new tab"
+      const el = e.target as HTMLElement;
+      const link = el.closest<HTMLAnchorElement>('a[data-zoom]');
+      if (link) {
+        e.preventDefault();
+        if ('video' in link.dataset) play(link.href, link.dataset.caption!);
+        else {
+          show(link.href, link.dataset.caption ?? link.querySelector('img')!.alt);
+          big.classList.toggle('upscale', 'upscale' in link.dataset);
+        }
+      } else if (el instanceof HTMLImageElement && el.closest('.figs')) {
+        big.classList.remove('upscale');
+        show(el.currentSrc || el.src, el.alt); // photos inside project write-ups
+      }
+    });
+    // Clicking the dark area or the photo closes it (Esc and the Close button work too).
+    box.addEventListener('click', () => box.close());
+    box.addEventListener('close', () => clip.pause());
+  </script>
+</body>
+</html>
